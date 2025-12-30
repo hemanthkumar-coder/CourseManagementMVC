@@ -1,0 +1,76 @@
+﻿@model List<CourseManagement.Models.User>
+
+@{
+    ViewData["Title"] = "User Management";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>User Management</h3>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <script>
+
+            Toastify({
+            text: "@TempData["Message"]",
+            className: "info",
+            style:
+                {
+                background: "linear-gradient(to right, #00b09b, #96c93d)",
+            },
+            position:"center"
+            }).showToast();
+
+        </script>
+    }
+
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th style="width: 60px;">#</th>
+                <th>Email</th>
+                <th>Name</th>
+                <th style="width: 120px;">Role</th>
+                <th style="width: 160px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="5" class="text-center text-muted">
+                        No users found
+                    </td>
+                </tr>
+            }
+            else
+            {
+                var index = 1;
+                foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@index</td>
+                        <td>@user.Email</td>
+                        <td>@user.Name</td>
+                        <td>
+                            <span class="badge @(user.Role == "Admin" ? "bg-danger" : "bg-secondary")">
+                                @user.Role
+                            </span>
+                        </td>
+                        <td>
+                            <a asp-controller="AdminUser"
+                               asp-action="ChangeRole"
+                               asp-route-email="@user.Email"
+                               class="btn btn-sm btn-warning">
+                                Change Role
+                            </a>
+                        </td>
+                    </tr>
+                    index++;
+                }
+            }
+        </tbody>
+    </table>
+</div>

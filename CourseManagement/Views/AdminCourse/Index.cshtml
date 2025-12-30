@@ -1,0 +1,71 @@
+﻿@model List<CourseManagement.Models.Course>
+
+@if (TempData["Message"] != null)
+{
+    <script>
+
+        Toastify({
+        text: "@TempData["Message"]",
+        className: "info",
+        style:
+            {
+            background: "linear-gradient(to right, #00b09b, #96c93d)",
+        },
+        position:"center"
+        }).showToast();
+
+    </script>
+}
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fs-3">Courses</h1>
+
+        <a href="/AdminCourse/Create" class="btn btn-primary">
+            Add Course
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Title</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td>@c.Title</td>
+                        <td>@c.Price</td>
+                        <td>
+                            @(c.IsDeleted ? "Deleted" : "Active")
+                        </td>
+                        <td>
+                            <a href="/AdminCourse/Edit/@c.Id" class="btn btn-sm btn-outline-primary me-2">
+                                Edit
+                            </a>
+
+                            @if (!c.IsDeleted)
+                            {
+                                <form method="post"
+                                      action="/AdminCourse/Delete/@c.Id"
+                                      class="d-inline">
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger">
+                                        Delete
+                                    </button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+

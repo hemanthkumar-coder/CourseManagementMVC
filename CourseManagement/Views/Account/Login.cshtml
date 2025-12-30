@@ -1,0 +1,46 @@
+﻿@model CourseManagement.DTOs.LoginDto
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="bg-white p-4 rounded shadow">
+                <h2 class="fs-4 mb-4">Login</h2>
+
+                <form method="post">
+                    @* @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger">
+                            @Html.ValidationSummary(false)
+                        </div>
+                    } *@
+                    <div class="mb-3">
+                        <input asp-for="Email"
+                               placeholder="Email"
+                               class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <input asp-for="Password"
+                               type="password"
+                               placeholder="Password"
+                               class="form-control" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">
+                        Login
+                    </button>
+                </form>
+                <a asp-controller="Account" asp-action="Register" class="btn btn-primary w-100 mt-1">
+                    Register
+                </a>
+                
+
+            </div>
+
+        </div>
+    </div>
+</div>
+

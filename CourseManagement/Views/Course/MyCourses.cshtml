@@ -1,0 +1,89 @@
+﻿@model List<CourseManagement.Models.Course>
+
+@if (TempData["Message"] != null)
+{
+    <script>
+
+        Toastify({
+        text: "@TempData["Message"]",
+        className: "info",
+        style:
+            {
+            background: "linear-gradient(to right, #00b09b, #96c93d)",
+        },
+        position:"center"
+        }).showToast();
+
+    </script>
+}
+<div class="container mt-4">
+    <h3 class="mb-4">My Courses</h3>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            You have not enrolled in any courses yet.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var course in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+
+                        @if (!string.IsNullOrEmpty(course.ImageUrl))
+                        {
+                            <img src="@course.ImageUrl"
+                                 class="card-img-top"
+                                 style="height: 180px; object-fit: cover;"
+                                 alt="@course.Title" />
+                        }
+                        else
+                        {
+                            <div class="bg-light d-flex align-items-center justify-content-center"
+                                 style="height: 180px;">
+                                <span class="text-muted">No Image</span>
+                            </div>
+                        }
+
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">
+                            @course.Title
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            @(course.Description.Length > 100
+                                                    ? course.Description.Substring(0, 100) + "..."
+                                                    : course.Description)
+                    </p>
+
+                            <div class="mt-auto">
+                                
+                                    @if (course.IsDeleted)
+                                    {
+                                    <span class="badge bg-dark mb-2">
+                                        Removed
+                                    </span>
+                                    }
+                                    else
+                                    {
+                                    <span class="badge bg-success mb-2">
+                                        Enrolled
+                                    </span>
+                                    }
+                                
+
+                                <div class="fw-bold text-primary">
+                                    ₹@course.Price
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                }
+        </div>
+    }
+</div>
